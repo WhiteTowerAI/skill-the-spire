@@ -163,8 +163,9 @@ instead of faking it.
 access, and an image service only if you choose one.
 
 **How do I know the mod really works?** It doesn't just build the mod. It opens the real game,
-runs your content in an automatic test, and reports only what actually passed. Things a program
-can't judge, such as whether the art looks good, are left for you to check, and it says so.
+runs your content in an automatic test, and reports only what actually passed. It also takes
+screenshots, so the AI can spot cut-off text or missing art and fix it first. Things it can't
+judge, such as whether the art looks good, are left for you to check, and it says so.
 
 **Can I edit the mod myself afterwards?** Yes. It's a normal C# project on your computer.
 
@@ -319,7 +320,7 @@ npx skills add WhiteTowerAI/skill-the-spire
 
 **收费吗？** Skill the Spire 免费开源。你需要自己的 Claude Code 或 Codex，选择画图服务时才会产生画图费用。
 
-**怎么知道 Mod 真的能用？** 它不只是把 Mod 编译出来，还会打开真实游戏、自动测试你的内容，并且只报告真正通过的部分。美术好不好看这类程序判断不了的事，会留给你看，并明确告诉你。
+**怎么知道 Mod 真的能用？** 它不只是把 Mod 编译出来，还会打开真实游戏、自动测试你的内容，并且只报告真正通过的部分。它还会自动截图，让 AI 先找出并修好文字被截断、图片缺失之类的问题。美术好不好看这类程序判断不了的事，会留给你看，并明确告诉你。
 
 **做完之后我能自己改吗？** 可以。它就是你电脑上的一个普通 C# 项目。
 

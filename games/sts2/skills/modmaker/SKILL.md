@@ -155,8 +155,10 @@ human idea
    Rerun only what a change can reach, and stop per `verify.md` § Reruns and when to stop.
    Then run `launch.py --self-test --multiplayer`: two local instances, both peers check every
    scenario, and their state must stay equal (`verify.md` § Tier 2, Multiplayer).
-9. **Headed review.** Use it only for selected image framing, UI, controller/mouse behavior,
-   animation, or subjective experience that structured state cannot prove.
+9. **Look.** Open the screenshots the self-test saved, fix visible defects once, then use headed
+   review only for selected image framing, UI, controller/mouse behavior, animation, or subjective
+   experience that structured state and a still picture cannot settle (`verify.md` § Screenshot
+   check).
 10. **Finalize.** Read the actual Build, Tier 1, Tier 2, and human outcomes. State what passed,
     failed, or was not run and where artifacts live. Do not infer missing evidence or route the
     report through a ledger.

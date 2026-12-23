@@ -561,8 +561,9 @@ position in the plan, and see the live run exactly as it started.
    `characters.json` keys in both languages, and logs its canonical HP, Gold, Energy, pools with
    their sizes, and starters. Compare that line with SPEC.
 2. When custom selection art is selected, prove the 132x195 portrait and 1920x1200 background in
-   the visible select UI. In every case assert the button lies inside the 1920x1080 viewport,
-   capture a settled screenshot, and click Confirm.
+   the visible select UI. In every case the button lies inside the 1920x1080 viewport: the kit
+   saves this screen as `character_select.png` before it clicks Confirm, so look at it
+   (`verify.md` § Screenshot check).
 3. In a `plan.RunStart` scenario, assert identity, exact HP/Max HP, Gold, all three exact typed
    pool types and member sets, every supporting Power, and exact starter deck/relic/potion
    multisets. A non-starter pool Card never leaks into the starter deck. Give the starter Cards
@@ -620,21 +621,11 @@ position in the plan, and see the live run exactly as it started.
 6. When combat cues are selected, follow `reference/character-combat-cues.md` § Hosted proof,
    with its own markers independent of the static/theme marker.
 7. When those profiles are selected, finish combat, enter RestSite and Shop, and assert the real
-   `NRestSiteCharacter` / `NMerchantCharacter` and exact 512x512 resources. Capture settled
-   selection, combat/top-panel/energy, RestSite, and Shop screenshots after a short settle delay:
-   structured state cannot see placement, and a real run whose node assertions all passed still
-   showed a spinning Energy ring, an oversized health bar, and a sunken merchant body.
-
-   ```csharp
-   private static void Capture(string name)
-   {
-       var directory = OS.GetUserDataDir() + "/<modname>_selftest";
-       DirAccess.MakeDirRecursiveAbsolute(directory);
-       var path = $"{directory}/{name}.png";
-       ((SceneTree)Engine.GetMainLoop()).Root.GetViewport().GetTexture().GetImage().SavePng(path);
-       MainFile.Logger.Info($"[T2MOD-SELFTEST] <ModName> screenshot: {path}");
-   }
-   ```
+   `NRestSiteCharacter` / `NMerchantCharacter` and exact 512x512 resources. Take
+   `await t.Capture("combat")`, `"rest_site"`, and `"shop"` in those rooms and look at them
+   (`verify.md` § Screenshot check): structured state cannot see placement, and a real run whose
+   node assertions all passed still showed a spinning Energy ring, an oversized health bar, and a
+   sunken merchant body.
 8. Emit the final `character foundation/static-presentation ... observed=all` marker only after
    every assertion passes, followed by `selftest done` and a strict no-fresh-error check.
 

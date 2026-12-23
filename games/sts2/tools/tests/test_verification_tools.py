@@ -476,6 +476,20 @@ class LaunchOutcomeTests(unittest.TestCase):
         self.assertTrue(ok)
         self.assertTrue(any("skipped in multiplayer: shrine" in line for line in lines), lines)
 
+    def test_screenshot_lines_group_by_folder_and_keep_the_notes(self) -> None:
+        mod = "ExampleMod"
+        log = "\n".join(f"[INFO] [{mod}] [T2MOD-SELFTEST] {name} {line}" for name, line in (
+            (mod, "screenshot: gallery.eng.cards-1: C:/Users/A B/shots/gallery.eng.cards-1.png"),
+            (mod, "screenshot: spark.end: C:/Users/A B/shots/spark.end.png"),
+            (mod, "screenshot note: spark.hit: the viewport has no picture (no display?)"),
+            ("OtherMod", "screenshot: x: C:/other/x.png"),
+        ))
+        self.assertEqual([
+            "[launch] 2 screenshot(s) in C:/Users/A B/shots: gallery.eng.cards-1.png, spark.end.png",
+            "[launch] screenshot note: spark.hit: the viewport has no picture (no display?)",
+        ], launch.screenshot_lines(log, mod))
+        self.assertEqual([], launch.screenshot_lines("", mod))
+
     def test_multiplayer_needs_self_test(self) -> None:
         with self.assertRaises(SystemExit):
             launch.main(["--multiplayer", "--mod-name", "ExampleMod"])

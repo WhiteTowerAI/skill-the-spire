@@ -444,7 +444,7 @@ presentation extend the same run through their own references.
 - A special combat identifies the custom Encounter and proves exactly one authored completion
   path, named `Resume` page or direct map; use a fresh Event instance to exercise both.
 - A custom portrait asserts the displayed `%Portrait.Texture.ResourcePath` is the Mod path at
-  logical size 3440×1613, with a headed screenshot of the option UI over it; a page switch asserts
+  logical size 3440×1613, with a `t.Capture` of the option UI over it; a page switch asserts
   the replacement path and size plus removal of initial-page VFX.
 - Native option presentation extends the same headed run (`reference/event-option-presentation.md`):
   focus/unfocus enabled typed tips, keep the locked-tip suppression boundary, inspect

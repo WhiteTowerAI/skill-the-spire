@@ -84,6 +84,12 @@ terminal marker without structured state is also insufficient.
 Run only one armed harness Mod at a time because `--t2selftest` arms every loaded harness.
 Preserve and restore unrelated user Mods.
 
+### Screenshot Check
+
+The kit saves gallery pages and scenario frames, and an agent that can open images looks at them
+once (`modmaker/verify.md` § Screenshot check). It finds visible defects; it proves no behavior and
+is reported separately from Tier 2 and headed review.
+
 ### Headed Review
 
 Use headed review only for things structured state cannot establish: images and layout,
@@ -179,6 +185,7 @@ shape yet.
 | Forced follow-up Event | | save claim |
 | Act, Affliction, Global Effect, Modifier, Reward, Runtime UI, Custom Card Pile variants | | new generated shapes |
 | Card play lifecycle, model capabilities, shared effect hooks, lifecycle/state/RNG | | new generated combinations; save/load and profile switching |
+| Screenshots (SelfTestKit 4, 2026-12-22, RitsuLib runtime `0.6.26`) | gallery pages of KitProbe and LanternKeeper Cards (base and upgraded) and Relic/Potion/Power tooltips in `eng` and `zhs`, drawn off screen in about one second; end, `t.Capture`, and failed-scenario frames; the Character select; separate `host` and `client` folders in a two-instance run; the pictures exposed Relic and Power icons that had no art (`NOPE`) | a Mod with more than one gallery page, long tooltips, Ancient-layout Cards in the gallery, the Character select picture in multiplayer, a machine without a display |
 
 ## Developer Commands
 
