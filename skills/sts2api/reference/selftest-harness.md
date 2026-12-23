@@ -58,18 +58,27 @@
 8. **Event trail.** RitsuLib lifecycle events record every Card played, drawn, discarded, and
    exhausted, Energy spent and gained, Relics obtained, and Potions procured during the
    scenario (`t.Trail`). A failed scenario prints its trail.
-9. **Report.** A `selftest coverage:` line names any Mod Card never played, Relic or Potion
+9. **Pictures** for the screenshot check (`verify.md`), never proof. Right after the roll call a
+   full singleplayer run draws gallery pages off screen: every Mod Card, base and upgraded, and
+   every Relic, Potion, and Power icon with its tooltip, in `eng` and `zhs`. Each scenario then
+   saves the game window when it ends (`<scenario>.end.png`), or as it failed
+   (`<scenario>.failed.png`), and a plan with `Character` or `Lobby` also saves
+   `character_select.png` before Confirm. A passing face check saves none: the gallery shows its
+   Card. They replace the last run's files in `<user data>/selftest-shots/<ModName>/singleplayer`, or
+   `host` and `client`. A picture that cannot be taken logs `screenshot note:` and fails nothing.
+10. **Report.** A `selftest coverage:` line names any Mod Card never played, Relic or Potion
    never owned, Power never seen, Character never played, Monster never met, or Encounter,
    Event, Ancient, or Act never entered; a `selftest summary:` line lists every scenario with its result and seconds. Only when all pass does it log
    `state proof: kit summary passed=N/N skipped=K scope=all` and `selftest done`. A `SKIP`
    scenario did not run in this mode and is never counted as a pass.
-10. **Watchdog.** A step stuck past its scenario budget ends the run with
+11. **Watchdog.** A step stuck past its scenario budget ends the run with
     `selftest FAILED: timeout: scenario <name> stuck at '<step>'`.
 
 `launch.py --self-test --only a,b` passes `--t2selftest=a,b`: only the named scenarios run (a
 trailing `*` matches a prefix, `face.*` selects every face check), after the roll call. The
 summary then says `scope=partial` and `grep_log.py` reports a partial pass, which is never the
-final Tier 2.
+final Tier 2. A filtered run skips the gallery unless a name in it is `gallery`; `--only gallery`
+alone draws the pages from the main menu without starting a run.
 
 ## Which content gets which check
 
@@ -87,7 +96,8 @@ Tier 2 does not need a hand-written scenario per Card. Split the SPEC's content 
 | A Rest Site option | named `plan.RestSite(...)` scenarios (`recipes/rest-site.md` § Proof matrix) |
 | An Act | a named `plan.Act<TAct>(..., slotIndex)` scenario (`recipes/act.md` § Proof matrix) |
 | Anything no host covers (a forced follow-up Event through a real Unknown map point) | a named `plan.Custom(...)` scenario (§ Other hosts) |
-| Images, layout, animation, mouse/controller, wording, feel | headed review, never Tier 2 |
+| Images, layout, text fit | the screenshot check, then headed review; never Tier 2 |
+| Animation, mouse/controller, audio, wording, feel | headed review, never Tier 2 |
 
 A face check plays the Card once and, when it can upgrade, once upgraded, then compares every
 number on its face with what happened: `DamageVar` with the target's HP loss (each enemy for
@@ -190,6 +200,10 @@ the observed value.
 - `await t.StartNewCombat()` finishes this combat and starts another, so turn 1 and
   combat-start triggers fire again inside one scenario.
 - `await t.Settle()` and `await t.ClearDebuffs(creature)`.
+- `await t.Capture("name")` saves the game window now as `<scenario>.<name>.png`, after room
+  transitions and Card flights end (about two seconds of the scenario's budget). Use it when the
+  look that matters is gone by the end of the body: an Event page before its choice, a Monster
+  before it dies, an open Mod UI. The picture taken at the end needs no call.
 - Enemies: `t.Monster<TMonster>()` (the live Creature; the scenario fails when it is absent),
   `t.NextMove(monster)` (its next `MoveState`, with `Intents`), and
   `await t.EnemyTurn(monster, "MOVE_ID")` (`recipes/monster.md` § Self-test driver body).
@@ -259,8 +273,9 @@ one two-player run. No Steam lobby, second machine, or second account is needed.
   ```
 - **Rooms outside combat.** `Event`, `Ancient`, `RestSite`, and `Custom` scenarios run in both
   modes. Every player has its own copy of an Event or Ancient, so `t.Event` and
-  `t.EventOptions()` read the acting player's copy; the host clicks the option and the client
-  waits until its copy of the host's Event shows the choice (both peers vote in a shared Event).
+  `t.EventOptions()` read the acting player's copy; the host clicks the option once both peers have
+  reached that choice, and the client waits until its copy of the host's Event shows it (both peers
+  vote in a shared Event).
   `t.RestSiteOptions()` reads the acting player's list, and the client waits for the host's
   choice to arrive as the game's Rest Site message. Vanilla adds Mend to every multiplayer Rest
   Site. `Act` scenarios enter the slot on both peers, which generate the same map.
@@ -326,7 +341,8 @@ plan.Combat("sift_exhausts_the_chosen_card", async t =>
 });
 ```
 
-The selector skips the screen, so the prompt text and screen layout stay headed-review items.
+The selector skips the screen, so no picture shows it: the prompt text and screen layout stay
+headed-review items.
 
 ### custom Power and multi-element interactions
 
@@ -411,6 +427,7 @@ Every kit line starts `[T2MOD-SELFTEST] <ModName>`:
   `scenario FAILED: <name>: FAIL|ERROR|TIMEOUT: <detail> (<s>s)` followed by its
   `scenario trail:` lines;
 - `state proof: <name>: <observation>` for each assertion that held;
+- `screenshot: <file name>: <path>` for each saved picture, or `screenshot note: ...`;
 - `selftest coverage:` and `selftest summary:`;
 - the terminal line: `state proof: kit summary passed=<n>/<n> scope=all|partial` then
   `selftest done`, or `selftest FAILED: <class>: ...`. The class is `state proof` when any
@@ -439,6 +456,7 @@ A scenario's own `played/fired/used` diagnostic log is never proof.
       instance after each.
 - [ ] A Monster, Character, Event, Ancient, Rest Site option, or Act follows its recipe's driver
       body: real enemy turns, the live run start, real option clicks, and real room entry.
+- [ ] A scenario whose content has its own look ends while it is visible, or calls `t.Capture`.
 - [ ] A long scenario raises its own `budgetSeconds`.
 - [ ] The final run is unfiltered (`scope=all`); a `selftest FAILED` line is never reported as
       Tier 2.

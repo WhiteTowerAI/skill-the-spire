@@ -439,7 +439,8 @@ For every selected visual:
    transform, resulting screen bounds, and named UI exclusion regions;
 7. when cues are selected, assert all four routes, one-shot returns/terminal pose, stable
    geometry, cleanup, and the separate one-missing-frame static fallback;
-8. capture settled headed screenshots that visibly distinguish custom presentation from fallback;
+8. take a `t.Capture` in combat, RestSite, and Shop that visibly distinguishes custom presentation
+   from fallback;
 9. emit the final Foundation/static marker only after selection, combat, RestSite, and Shop
    all pass; then require `selftest done` and no fresh error.
 

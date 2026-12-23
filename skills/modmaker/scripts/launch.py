@@ -35,6 +35,9 @@ Usage:
   python launch.py --self-test --mod-name ExampleMod      # tier-2: self-drive, poll
   python launch.py --self-test --only "face.*,spark" --mod-name ExampleMod   # rerun a subset
   python launch.py --self-test --multiplayer --mod-name ExampleMod   # two-instance Tier 2
+  python launch.py --self-test --only gallery --mod-name ExampleMod  # only the picture pages
+
+A self-test run also lists the screenshots the kit saved, for the visual check in verify.md.
 """
 from __future__ import annotations
 
@@ -75,6 +78,7 @@ MULTIPLAYER_CLIENT_ID = "1001"
 MULTIPLAYER_LOBBY_SECONDS = 150
 DIGEST_RE = re.compile(r"selftest digest: (?P<scenario>[^:]+): (?P<digest>.*)$")
 DIVERGENCE_TEXT = "State divergence"
+SCREENSHOT_RE = re.compile(r" screenshot: [^:]+: (?P<path>.+\.png)\s*$")
 
 
 class ParkError(RuntimeError):
@@ -365,6 +369,21 @@ def stop_process(proc: subprocess.Popen) -> None:
         proc.kill()
 
 
+def screenshot_lines(log_text: str, mod_name: str) -> list[str]:
+    """Where this run's kit saved its screenshots, and why any is missing."""
+    prefix = f"{grep_log.MARKER} {mod_name} screenshot"
+    folders: dict[str, list[str]] = {}
+    lines: list[str] = []
+    for line in log_text.splitlines():
+        if f"{prefix}: " in line and (match := SCREENSHOT_RE.search(line)):
+            folder, _, name = match.group("path").replace("\\", "/").rpartition("/")
+            folders.setdefault(folder, []).append(name)
+        elif f"{prefix} note: " in line:
+            lines.append("[launch] screenshot " + line.split(f"{prefix} ", 1)[1].strip())
+    return [f"[launch] {len(names)} screenshot(s) in {folder}: {', '.join(names)}"
+            for folder, names in folders.items()] + lines
+
+
 def self_test_exit_code(outcome: str) -> int:
     """Map a self-test terminal outcome to the CLI contract."""
     return 0 if outcome == "done" else 1
@@ -479,6 +498,8 @@ def run_multiplayer(exe: Path, game_dir: Path, gate: str, log_path: Path, mod_na
         for proc in procs.values():
             stop_process(proc)
     ok, lines = multiplayer_verdict({role: text(role) for role in MULTIPLAYER_ROLES}, outcomes, mod_name)
+    for role in MULTIPLAYER_ROLES:
+        lines += screenshot_lines(text(role), mod_name)
     print("\n".join(lines))
     print(f"[launch] logs: {logs['host']} | {logs['client']}")
     print("[launch] multiplayer verdict: " + ("PASS" if ok else "FAILED"))
@@ -500,7 +521,8 @@ def main(argv: list[str]) -> int:
                     help="Append --t2selftest and poll for the harness done/FAILED marker.")
     ap.add_argument("--only", default=None, metavar="NAME[,NAME...]",
                     help="With --self-test: run only these SelfTestKit scenarios (a trailing * "
-                         "matches a prefix). A partial run is never the final Tier 2.")
+                         "matches a prefix; 'gallery' renders only the picture pages). A partial "
+                         "run is never the final Tier 2.")
     ap.add_argument("--multiplayer", action="store_true",
                     help="With --self-test: run two local instances (host and client) in one "
                          "multiplayer run and compare their state.")
@@ -605,6 +627,11 @@ def main(argv: list[str]) -> int:
         grep_log.main(["--mod-name", args.mod_name, "--log-path", str(log_path)])
         return 1
 
+    try:
+        for line in screenshot_lines(log_since_launch(log_baseline, read_shared(log_path)), args.mod_name):
+            print(line)
+    except OSError as exc:
+        print(f"[launch] could not list the screenshots: {exc}")
     print(f'[launch] done. Now run grep_log.py --mod-name {args.mod_name} '
           '--tier2-pattern "<state-proof-pattern>" to check the fresh log.')
     return self_test_exit_code(outcome)

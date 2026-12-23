@@ -59,7 +59,8 @@ variable parity, markup, vanilla-style warnings). On every run the roll call swi
 `eng` and `zhs` with the public `SetLanguage` route, resolves every content model's strings
 through its real consumer, rejects missing, empty, raw-key, and unresolved-placeholder values, and
 restores the player's language; Event pages and Ancient dialogue are resolved by their own
-scenarios. Translation quality, tone, clipping, and layout stay headed review.
+scenarios. Clipping and layout belong to the screenshot check below; translation quality and tone
+stay headed review.
 
 ### Read the outcome
 
@@ -95,6 +96,33 @@ a **load marker NOT FOUND while `RUNNING MODDED` = YES** means the Mod loaded bu
 a **fresh error/exception block** means registration or runtime threw. Match the signature in
 `errors.md` § Verification and § Registration And Localization; never guess.
 
+## Screenshot check
+
+Every self-test run saves pictures, and the launcher prints their folder. If you can open image
+files, look at them after Tier 2 passes and before any headed review. If you cannot, skip this
+section and leave its items to headed review.
+
+1. Open every `gallery.eng.*` and `gallery.zhs.*` page: all Mod Cards, base and upgraded, and every
+   Relic, Potion, and Power icon with its tooltip, drawn by the game's own nodes.
+2. Open `character_select.png`, `<scenario>.end.png`, and the frames a scenario captured only when
+   that content has a look of its own: a Character, Monster, Event, Ancient, Rest Site option, Act,
+   or custom UI. Leave the rest closed; each picture costs about as much context as a page of
+   text. While repairing, `<scenario>.failed.png` shows the state a scenario failed in.
+3. Look for defects, not taste:
+   - missing art: a red `NOPE`, a white line drawing of a cat-eared girl on black as a Card's
+     picture, or an empty frame. These are the game's own missing-picture images; they are fine
+     only where the user accepted placeholders. Also vanilla art where SPEC selects custom art;
+   - text that is cut off, overlaps, or runs out of its box, in either language;
+   - a missing line break, a highlight color on the wrong word, or a raw tag;
+   - art that crops its subject, has the wrong scale, covers UI, or leaves the screen.
+4. Fix every defect whose cause you can name, Build once, and rerun only what shows it:
+   `--only gallery`, or `--only <scenario>`. Do this for one round. What remains, and anything that
+   is a matter of taste, goes to headed review. Never regenerate paid art or change the design for
+   it without the user's agreement.
+
+A picture is never proof of behavior and never counts toward Tier 2. A still frame also cannot
+show animation, sound, input, or feel.
+
 ## Headed review
 
 Structured state does not prove images, layout, mouse/controller input, animation, audio, or
@@ -103,8 +131,8 @@ feel. When SPEC selects one of those, run the headed checks in its owning refere
 `art-contract.md`, `character-presentation.md`, `character-combat-cues.md`, `ancient-dialogue.md`,
 `event-vfx.md`, `event-native-presentation.md`, or `forced-followup-event.md`).
 
-Rendered text is also a headed observation: when the user reviews a Card, Relic, Potion, Power, or
-Event, ask them to compare it with a similar vanilla one (gold terms, colored numbers, line breaks,
+Rendered text is also a headed observation, after the screenshot check: when the user reviews a
+Card, Relic, Potion, Power, or Event, ask them to compare it with a similar vanilla one (gold terms, colored numbers, line breaks,
 the tooltip list, and the Chinese text after switching language). Custom art stays unverified until
 the real game visibly shows it, not the fallback, in every consumer its art page lists; never
 infer it from a resource path or a `.pck` build. Give the user the exact build, dev-console
@@ -137,7 +165,7 @@ change can reach:
 
 | Changed since the last passing run | Rerun |
 |---|---|
-| Image files only: no code, csproj, resource-path, or localization change | Build, Tier 1, then the headed review that owns the image. The last Tier 2 pass still stands. |
+| Image files only: no code, csproj, resource-path, or localization change | Build, then a self-test limited to what shows the image: `--only gallery` for a Card, Relic, Potion, or Power, else `--only <scenario>`. It also checks the load. Then the headed review that owns the image. The last Tier 2 pass still stands. |
 | Localization text only: same keys and variables | Build. Tier 2 can wait for the final run, whose bilingual proof checks the new text. |
 | Code, csproj, manifest, resource paths, or `SelfTestScenarios.cs` | Build, then Tier 2. While repairing, `--only` the affected scenarios. |
 
@@ -150,7 +178,7 @@ Stop launching and report when:
 
 - Tier 2 passed on the current build and nothing it asserts has changed since. Never rerun only to
   reconfirm a pass or for polish structured state cannot observe (look, layout, animation,
-  wording, feel);
+  wording, feel), except the screenshot check's one fix round;
 - `repair.md`'s bound is reached: three unsuccessful fixes at the same stage; or
 - the next step needs the user's eyes, hands, or judgment: headed review, the manual fallback, or
   whether something looks right, plays well, or has the right number. Hand it over with the exact
@@ -170,6 +198,9 @@ failure. Build the user-facing report directly from observed results:
   multiplayer; or that it was not run. A Mod not run there is "singleplayer verified;
   multiplayer not observed".
 - **Tier 1:** the load-marker and fresh-error result when Tier 2 did not run.
+- **Screenshot check:** say that you looked at screenshots, what you fixed, and what still looks
+  wrong; or that it was not done. Give the folder so the user can look too. Never call it headed
+  review or proof of behavior.
 - **Headed review:** only observations a human actually reported; otherwise say
   visual/UI/controller/animation/subjective review was not run.
 - **Not included:** relevant DESIGN `Not Now` items and accepted placeholders.
