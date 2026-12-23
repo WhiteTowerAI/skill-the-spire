@@ -46,6 +46,9 @@ couldn't check and you should look at yourself.
 | **Run-wide rules** | Custom run modifiers, new Rest Site options, new reward types |
 | **Changes to the base game** | Rebalance an existing card or relic, change its text or art, move cards between pools |
 | **Small UI additions** | Top-bar buttons, pop-up notices, hotkeys, card glow, small badges on relics |
+| **Multiplayer content** | Cards that shield or heal a teammate, relics that help the whole team, lobby options |
+
+Every mod is written to work in both singleplayer and multiplayer.
 
 All player-facing text is written in **both English and Chinese**, in the same style as the
 base game's own text.
@@ -139,7 +142,8 @@ to a playable mod. You can add real art at the start or later:
 
 ### What It Can't Do Yet
 
-- Multiplayer content.
+- Multiplayer that needs its own network messages. Mods are tested with two players on one
+  computer; three or four players, and playing through a real Steam lobby, are untested.
 - Mod settings menus, achievements or unlock progression, and telemetry.
 - Complex animation (Spine), custom shaders, or brand-new scenes and music systems.
 - Publishing to the Steam Workshop in one click. You can still share the finished mod folder
@@ -214,6 +218,9 @@ Spire 会帮你设计、编写、构建，在真实游戏里测试，再告诉�
 | **整局规则** | 自定义修正项、新的休息点选项、新的奖励类型 |
 | **修改原版内容** | 调整现有卡牌或遗物的数值、文字或美术，在卡池之间移动卡牌 |
 | **小型界面** | 顶栏按钮、弹出提示、快捷键、卡牌发光、遗物角标 |
+| **联机内容** | 给队友加格挡或回血的牌、帮助全队的遗物、大厅选项 |
+
+每个 Mod 都按单人和联机都能玩来编写。
 
 所有玩家能看到的文字都会**同时生成中文和英文**，风格和原版游戏一致。
 
@@ -298,7 +305,7 @@ npx skills add WhiteTowerAI/skill-the-spire
 
 ### 暂时做不到的
 
-- 多人联机内容。
+- 需要自定义网络消息的联机功能。联机测试是在一台电脑上开两个游戏进行的；三四人联机和真实的 Steam 大厅还没有验证过。
 - Mod 设置菜单、成就或解锁进度、数据统计。
 - 复杂动画（Spine）、自定义着色器，或全新的场景和音乐系统。
 - 一键发布到创意工坊。你仍然可以手动分享做好的 Mod 文件夹，对方也需要安装 RitsuLib。
